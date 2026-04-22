@@ -1,0 +1,14 @@
+[Unit]
+Description=Moltbook Agent
+After=network.target
+
+[Service]
+User=YOUR_LINUX_USERNAME
+WorkingDirectory=/home/YOUR_LINUX_USERNAME/moltbook-agent
+EnvironmentFile=/home/YOUR_LINUX_USERNAME/moltbook-agent/.env
+ExecStart=/home/YOUR_LINUX_USERNAME/moltbook-agent/venv/bin/python moltbook_agent.py
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
